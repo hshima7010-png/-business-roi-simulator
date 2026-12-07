@@ -2,13 +2,13 @@
 
 ## 判定と承認範囲
 
-フェーズ8の品質判定は **CONDITIONAL PASS**。フェーズ9では公開用の文書・画像とローカル検証を整備する。承認後にGit管理対象と差分を確認し、許可された公開範囲でGitHub・配信環境を設定する。
+フェーズ8の公開前判定は **CONDITIONAL PASS**。その後、ユーザーからGitHubへのプッシュ、本番デプロイ、公開環境での動作確認の完了報告を受領した。公開前テストの判定と未実施項目は維持する。
 
-### 最終確認（2026年12月7日、日本時間）
+### 公開前の最終確認（2026年12月7日、日本時間）
 
 - `npm run typecheck`、`npm run test`（10ファイル・139件合格）、`npm run build` は成功。ローカル検証用コピーのテストまで検出されたため、Vitestの対象を `tests/**/*.test.ts` に限定して再実行した。
 - Chromeの本番プレビューで初期表示、両プリセット、入力とKPI・グラフの更新、診断・改善提案、再読み込み後の復元、コピー、BOM付きCSV、PC・モバイルの表示を再確認。コンソールエラーは0件。
-- 架空の現場記録プリセットで公開画像5枚を再取得し、READMEの相対パスとChromeでの画像読み込みを確認。実アカウント情報やローカルパスを含まないアプリ領域を使用した。GitHub上でのREADME表示は公開後に確認する。
+- 架空の現場記録プリセットで公開画像5枚を再取得し、READMEの相対パスとChromeでの画像読み込みを確認。実アカウント情報やローカルパスを含まないアプリ領域を使用した。当時はGitHub上での表示を公開後の確認項目とした。
 - `.gitignore` を使った公開候補の列挙では、ロックファイル、README用画像、検証文書が含まれ、依存関係、環境ファイル、ビルド出力、ログ、一時ファイル、ブラウザ検証成果物は候補から除外された。候補内のテキストをパターン検索し、鍵・トークン・メールアドレス・個人用の絶対パスに該当する記載は検出されなかった。
 - `git --version` は `2.54.0.windows.1`。`git rev-parse --show-toplevel`、`git status`、`git remote -v` はいずれもGit管理下ではない旨を返した。直近の親からドライブのルートまで `.git` がないことを確認。ブランチ・履歴・ステージ・リモートは管理開始後にレビューする。
 
@@ -21,13 +21,14 @@
 - [x] 本番プレビューの初期表示、両プリセット、入力、KPI、グラフ、診断、提案、保存、コピー、CSV、レスポンシブを確認
 - [x] `npm audit` 結果、入力の扱い、CSV、フォント通信を確認
 - [x] ソースと公開候補画像の機密情報・ローカルパス確認、生成物を除外する `.gitignore` の整備
-- [x] GitHubの候補名・説明文・Topics、Cloudflare Pagesの設定案を文書化
+- [x] 実際の公開URL、GitHubリポジトリ、本番配信先を文書化
 - [x] フェーズ8で未実施だった6件と公開判断への影響を整理
 - [ ] 本番公開範囲、未確認環境、ライセンス方針の最終承認
 - [ ] Gitの管理対象・コミット履歴と公開前差分をレビュー
-- [ ] GitHubリポジトリの新規作成、公開設定の決定、プッシュ
-- [ ] Cloudflare Pagesとの接続、実環境でのビルド・デプロイ
-- [ ] 実際の公開URLを決定し、OGP画像の公開パスと `og:image` を設定。必要に応じて `og:url` を追記
+- [x] GitHubリポジトリを公開し、`main` へプッシュ（ユーザー報告）
+- [x] Cloudflare Workersへの本番デプロイ（ユーザー報告）
+- [x] 実際の公開URLをREADMEと公開文書に反映
+- [ ] OGP画像の公開パスと `og:image` を設定し、必要に応じて `og:url` を追記
 
 ## フェーズ8の未実施項目
 
@@ -42,38 +43,24 @@
 | M26 Git管理対象・履歴 | プロジェクトと親フォルダにGitリポジトリを確認できなかった | 公開直前の必須確認。Git管理を開始した後、ステージ済みファイルと履歴を確認してからプッシュする。 |
 | M27 スマートフォン実機 | Chromeの画面幅・入力エミュレーションで検証した | ソフトウェアキーボードや実機タッチ動作は未確認。利用可能なiOS・Android端末で確認する。 |
 
-未確認項目は公開準備を止める既知の重大不具合ではない。公開対象環境と、未確認であることを許容する範囲を最終承認時に決める。
+未確認項目は公開後も残る検証範囲とする。
 
-## GitHub公開準備
+## 本番構成
 
-| 設定 | 候補 |
+| 項目 | 現在の公開情報 |
 |---|---|
-| リポジトリ名 | `business-roi-simulator` |
-| 説明文 | A web-based ROI simulator for business process improvement and digital transformation initiatives. |
-| Topics | `vue`, `typescript`, `vite`, `roi-calculator`, `digital-transformation`, `business-process-improvement`, `data-visualization`, `chartjs`, `vitest`, `portfolio` |
-| ライセンス | 未決定。ユーザー承認を得て決める。 |
+| アプリ | [Business ROI Simulator](https://business-roi-simulator.h-shima7010.workers.dev/) |
+| GitHub | [hshima7010-png/-business-roi-simulator](https://github.com/hshima7010-png/-business-roi-simulator) |
+| 本番ブランチ | `main` |
+| 配信サービス | Cloudflare Workers（`workers.dev`） |
+| ローカルビルド | `npm run build`、生成先 `dist/` |
 
-承認後、`package.json` のあるディレクトリをGit管理の起点にする。ソース、テスト、設定、`package-lock.json`、README、`docs/`を公開候補とし、`git status --short`、`git diff --cached --stat`、`git diff --cached`で対象を点検する。履歴が存在する場合は `git log` とリモート設定も確認する。内側のプロジェクトフォルダの外にある同名のロックファイルは公開対象に含めない。
-
-公開不要の検証画像、依存関係、ビルド出力、カバレッジ、環境変数ファイル、一時ファイル・ログは除外する。未使用の初期テンプレートと専用画像は削除済み。VS Code向けのVue拡張推奨設定は開発用として含める。対象とライセンスを確認してから、承認された公開設定でGitHubリポジトリを作成し、リモートを登録して承認されたブランチをプッシュする。
-
-## Cloudflare Pages設定案
-
-| 項目 | 値 |
-|---|---|
-| プロジェクト名 | `business-roi-simulator` |
-| フレームワーク | Vue / Vite |
-| 本番ブランチ | `main` を候補とし、実レポジトリに合わせて確定 |
-| ルートディレクトリ | `package.json` がある場所。プロジェクト直下をリポジトリにした場合は既定のルート |
-| ビルドコマンド | `npm run build` |
-| 出力ディレクトリ | `dist` |
-| Node.js | ローカル確認済みの `26.13.1` を `NODE_VERSION` としてビルド環境に設定し、初回ビルドログで確認 |
-| 環境変数・シークレット | アプリ用は不要。上記の `NODE_VERSION` はビルド環境の指定 |
-
-公開が承認された後に、Cloudflareの **Workers & Pages** でPagesプロジェクトを作成し、GitHubリポジトリを接続してこの設定を入力する。実際の公開URL確定後、承認済みの公開画像を配信対象に置き、そのHTTPS URLでOGPを設定する。ドキュメント用画像は `dist` に自動コピーされないので、OGP用に配信する画像は公開時に明示的に用意する。 [Pagesのビルド設定](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [ビルド環境のバージョン](https://developers.cloudflare.com/pages/configuration/build-image/) · [Git連携](https://developers.cloudflare.com/pages/get-started/git-integration/)
+公開前に検討したCloudflare Pages案から、実際の配信先であるCloudflare Workersの記載に更新した。Cloudflare側のビルド設定、デプロイトリガー、実行環境のバージョンは未確認。
 
 ## 公開後の確認
 
+- [x] ユーザーによる本番環境での動作確認（完了報告を受領、端末や個別項目の内訳は未確認）
+- [x] Codexによる到達性確認（公開アプリのHTML、GitHubリポジトリページ、`main` 上のスクリーンショット5点がHTTP 200。画像はすべて `image/png`）
 - [ ] 公開HTTPS URLでHTML・CSS・JS・faviconが取得でき、コンソールエラーがない
 - [ ] PC・スマートフォンで初期表示、両プリセット、KPI・グラフと診断が動作する
 - [ ] 公開オリジンでLocalStorageの自動保存・再読み込み後の復元が動作する

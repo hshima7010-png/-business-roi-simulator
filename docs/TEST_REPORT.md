@@ -68,4 +68,11 @@ Chromeのローカル本番プレビュー、デスクトップ幅、CPU・ネ�
 
 ## 残存リスクと公開準備
 
-未実施6件はFirefox、Safari、Lighthouse、スクリーンリーダーとWCAG全項目、Gitの管理対象・履歴、実機スマートフォン。ChromeとEdgeでのレスポンシブ確認をSafariや実機の結果には含めていない。公開環境のHTTPS、ヘッダー、配信設定は公開準備時の確認範囲。README最終整備、GitHubへのプッシュ、Cloudflare Pagesへの公開は未着手。
+フェーズ8で未実施の6件はFirefox、Safari、Lighthouse、スクリーンリーダーとWCAG全項目、Gitの管理対象・履歴、実機スマートフォン。ChromeとEdgeでのレスポンシブ確認をSafariや実機の結果には含めていない。下記の公開状況はフェーズ8の合否や件数を変更しない。
+
+## 公開後の追記
+
+- **公開状況** GitHubの `main` へのプッシュとCloudflare Workersへの本番公開が完了したとのユーザー報告を受領。[公開アプリ](https://business-roi-simulator.h-shima7010.workers.dev/) · [GitHubリポジトリ](https://github.com/hshima7010-png/-business-roi-simulator)
+- **ユーザーによる確認** 本番環境での動作確認が完了したとの報告を受領。対象端末・ブラウザ・個別のテストケースは報告されていないため、フェーズ8の未実施項目は未実施のままとする。
+- **Codexによる公開URLの確認** 本番HTMLとGitHubリポジトリページはHTTP 200。`main` 上のREADME用スクリーンショット5点も、すべてHTTP 200かつ `image/png` として取得できた。この確認は到達性と画像配信を対象とする。
+- **Codexによるローカル再検証** ドキュメント更新にあたり、`npm run typecheck`、`npm run test`（139件成功）、`npm run build` の成功を確認した。

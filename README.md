@@ -2,7 +2,15 @@
 
 **業務改善・DX投資対効果シミュレーター**
 
+[公開アプリを開く](https://business-roi-simulator.h-shima7010.workers.dev/) · [GitHubリポジトリ](https://github.com/hshima7010-png/-business-roi-simulator)
+
 業務改善やDX施策における削減工数、金額換算効果、ROI、投資回収期間をリアルタイムに試算するWebアプリです。複数の業務と投資費用を一つの画面で比較し、投資判断の前提や見直すべき条件を整理できます。
+
+## Live Demo
+
+[Business ROI Simulatorを試す](https://business-roi-simulator.h-shima7010.workers.dev/)。初めて利用する場合は、架空のプリセットを選ぶと、入力条件・投資回収グラフ・診断をまとめて確認できます。
+
+本番環境は **Cloudflare Workers** です。ソースコードは [GitHubの `main` ブランチ](https://github.com/hshima7010-png/-business-roi-simulator/tree/main) で管理しています。
 
 ## 開発背景と解決する課題
 
@@ -42,7 +50,8 @@ DX施策の投資判断には、導入するシステムの機能に加え、ど
 - **UI** Vue.js 3、TypeScript、Composition API、`<script setup>`、Tailwind CSS、@lucide/vue
 - **可視化** Chart.js、vue-chartjs
 - **状態・保存** VueのComposable、LocalStorage
-- **開発・検証** Vite、Vitest、npm、Gitを使った公開前の差分確認を想定
+- **開発・検証** Vite、Vitest、npm、Git
+- **本番配信** Cloudflare Workers（`workers.dev`）
 
 ## システム構成
 
